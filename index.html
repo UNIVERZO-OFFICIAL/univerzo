@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="UNIVERZO — One World. Endless Possibilities. Free tools, learning and discovery for everyone.">
+<title>UNIVERZO — One World. Endless Possibilities.</title>
+<style>
+:root{--bg:#f6f8ff;--surface:#fff;--text:#17213b;--muted:#68738e;--line:#e6eaf5;--blue:#4169f5;--purple:#8755e9;--shadow:0 18px 55px rgba(43,62,130,.10)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);transition:.25s}
+body.dark{--bg:#0d1222;--surface:#171e33;--text:#f2f5ff;--muted:#a5afc9;--line:#2a3552;--shadow:0 18px 55px rgba(0,0,0,.25)}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.35rem;letter-spacing:1.2px}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;color:white;box-shadow:0 7px 18px #6559e955}
+.logo svg{width:29px;height:29px}.links{display:flex;gap:23px;color:var(--muted);font-size:.92rem}.actions{display:flex;gap:9px;align-items:center}
+button,.btn{border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}
+.iconbtn{background:var(--bg);color:var(--text);border:1px solid var(--line)}
+.primary{background:linear-gradient(110deg,var(--blue),var(--purple));color:white;box-shadow:0 8px 20px #6559e933}
+.secondary{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+.hero{padding:78px 0 55px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#8c78ff25,transparent 55%)}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--muted);font-size:.85rem}
+h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.04;letter-spacing:-2px;margin:23px 0 16px}
+.gradient{background:linear-gradient(100deg,#4169f5,#9a52e8);background-clip:text;-webkit-background-clip:text;color:transparent}
+.sub{max-width:650px;margin:0 auto;color:var(--muted);font-size:1.1rem;line-height:1.7}
+.search{max-width:610px;margin:30px auto 0;display:flex;gap:9px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);padding:8px 12px;font:inherit}
+.stats{display:flex;justify-content:center;gap:34px;margin-top:28px;color:var(--muted);font-size:.88rem}.stats strong{color:var(--text)}
+section{padding:45px 0}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}
+h2{font-size:1.8rem;margin:0 0 7px}.sectionhead p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:#8a83ee}
+.cardtop{display:flex;align-items:center;justify-content:space-between}.emoji{width:47px;height:47px;border-radius:14px;background:linear-gradient(135deg,#4169f51b,#8755e91b);display:grid;place-items:center;font-size:1.45rem}
+.tag{font-size:.72rem;color:var(--purple);font-weight:800;background:#8755e918;padding:5px 8px;border-radius:8px}
+.card h3{margin:17px 0 7px}.card p{color:var(--muted);line-height:1.55;margin:0;font-size:.93rem}
+.card .go{display:inline-block;margin-top:17px;color:var(--blue);font-weight:800;font-size:.9rem}
+.banner{padding:32px;border-radius:24px;background:linear-gradient(115deg,#315ce9,#8650dc);color:white;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.banner h2{margin-bottom:8px}.banner p{margin:0;color:#e8eaff;line-height:1.55}.banner .btn{background:white;color:#354ed0;white-space:nowrap}
+footer{padding:30px 0 42px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.notice{font-size:.78rem;color:var(--muted);text-align:center;margin-top:24px}
+.modalback{display:none;position:fixed;inset:0;background:#080d1dcc;z-index:30;place-items:center;padding:20px}.modalback.show{display:grid}.modal{width:min(420px,100%);background:var(--surface);color:var(--text);padding:25px;border-radius:20px;border:1px solid var(--line)}.modal p{color:var(--muted);line-height:1.6}.modalclose{float:right}
+@media(max-width:760px){.links{display:none}.grid{grid-template-columns:repeat(2,1fr)}.hero{padding-top:55px}.stats{gap:14px;flex-wrap:wrap}.banner{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.nav{height:66px}.brand{font-size:1.12rem}.actions button{padding:9px 10px}.search{margin-left:4px;margin-right:4px}}
+
+.toolbox{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.toolpanel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.toolpanel h3{margin:0 0 13px}.toolrow{display:flex;gap:9px;flex-wrap:wrap;margin:9px 0}
+.toolpanel input,.toolpanel select{min-width:0;flex:1;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}
+.toolpanel button{background:linear-gradient(110deg,var(--blue),var(--purple));color:#fff}
+.toolresult{margin-top:12px;padding:11px 13px;border-radius:10px;background:var(--bg);color:var(--text);min-height:42px;overflow-wrap:anywhere}
+#qroutput{display:flex;justify-content:center;align-items:center;margin-top:12px;min-height:30px}
+#qroutput canvas,#qroutput img{max-width:100%;height:auto}
+.colorpreview{width:100%;height:54px;border-radius:10px;border:1px solid var(--line);margin-top:10px}
+@media(max-width:650px){.toolbox{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#"><span class="logo" aria-label="UNIVERZO logo"><svg viewBox="0 0 40 40" fill="none"><path d="M9 8v13c0 7 4 11 11 11s11-4 11-11V8" stroke="white" stroke-width="4" stroke-linecap="round"/><path d="M5 18c4-7 10-10 16-10 6 0 11 3 14 8M7 26c5 4 10 6 16 5 4-1 7-3 10-6" stroke="#c9f4ff" stroke-width="1.8" stroke-linecap="round"/></svg></span>UNIVERZO</a>
+<nav class="links"><a href="#explore" data-en="Explore" data-si="සොයන්න">Explore</a><a href="#services" data-en="Services" data-si="සේවා">Services</a><a href="#about" data-en="About" data-si="අප ගැන">About</a></nav>
+<div class="actions"><button class="iconbtn" id="lang">සිංහල</button><button class="iconbtn" id="theme" aria-label="Toggle dark mode">☾</button><button class="secondary" id="login" data-en="Log in" data-si="ඇතුළු වන්න">Log in</button></div>
+</div></header>
+<main>
+<div class="hero" id="explore"><div class="wrap">
+<div class="badge">🌍 <span data-en="A world of possibilities, in one place" data-si="අසීමිත අවස්ථා — එකම තැනක">A world of possibilities, in one place</span></div>
+<h1><span data-en="Explore more." data-si="තවත් දේ සොයන්න.">Explore more.</span><br><span class="gradient" data-en="Do more with UNIVERZO." data-si="UNIVERZO සමඟ තවත් දේ කරන්න.">Do more with UNIVERZO.</span></h1>
+<p class="sub" data-en="Useful tools, learning resources and ideas to make everyday life easier. Open to everyone, everywhere." data-si="දෛනික ජීවිතය පහසු කරන ප්‍රයෝජනවත් මෙවලම්, අධ්‍යාපන සම්පත් සහ අදහස්. ලොව ඕනෑම තැනක සිට සැමට විවෘතයි.">Useful tools, learning resources and ideas to make everyday life easier. Open to everyone, everywhere.</p>
+<div class="search"><input id="search" type="search" placeholder="Search tools and services..." aria-label="Search services"><button class="primary" id="searchbtn">Search</button></div>
+<div class="stats"><span>🆓 <strong data-en="Free to use" data-si="නොමිලේ භාවිතයට">Free to use</strong></span><span>📱 <strong data-en="Mobile friendly" data-si="ජංගම දුරකථන හිතකාමී">Mobile friendly</strong></span><span>🌐 <strong data-en="Multilingual" data-si="බහුභාෂා">Multilingual</strong></span></div>
+</div></div>
+<section id="services"><div class="wrap"><div class="sectionhead"><div><h2 data-en="Explore our services" data-si="අපගේ සේවා ගවේෂණය කරන්න">Explore our services</h2><p data-en="A helpful starting point for whatever you want to do." data-si="ඔබට කිරීමට අවශ්‍ය දේ සඳහා ප්‍රයෝජනවත් ආරම්භයක්.">A helpful starting point for whatever you want to do.</p></div></div>
+<div class="grid" id="cards">
+<article class="card" data-key="tools calculator converter time"><div class="cardtop"><span class="emoji">🔢</span><span class="tag">POPULAR</span></div><h3 data-en="Online Tools" data-si="මාර්ගගත මෙවලම්">Online Tools</h3><p data-en="Simple calculators, converters and everyday utilities." data-si="සරල ගණක යන්ත්‍ර, පරිවර්තක සහ දෛනික මෙවලම්.">Simple calculators, converters and everyday utilities.</p><a class="go" href="#about" data-en="Explore tools →" data-si="මෙවලම් බලන්න →">Explore tools →</a></article>
+<article class="card" data-key="education learning study school"><div class="cardtop"><span class="emoji">📚</span><span class="tag">LEARN</span></div><h3 data-en="Education" data-si="අධ්‍යාපනය">Education</h3><p data-en="Learning guides, study resources and useful explanations." data-si="ඉගෙනුම් මාර්ගෝපදේශ, අධ්‍යයන සම්පත් සහ පැහැදිලි කිරීම්.">Learning guides, study resources and useful explanations.</p><a class="go" href="#about" data-en="Start learning →" data-si="ඉගෙනීම අරඹන්න →">Start learning →</a></article>
+<article class="card" data-key="ai artificial intelligence"><div class="cardtop"><span class="emoji">🤖</span><span class="tag">EXPLORE</span></div><h3 data-en="AI & Smart Tools" data-si="AI සහ Smart මෙවලම්">AI & Smart Tools</h3><p data-en="Discover helpful AI-powered ideas and productivity tools." data-si="ප්‍රයෝජනවත් AI අදහස් සහ කාර්යක්ෂමතා මෙවලම් සොයාගන්න.">Discover helpful AI-powered ideas and productivity tools.</p><a class="go" href="#about" data-en="Discover more →" data-si="තවත් සොයන්න →">Discover more →</a></article>
+<article class="card" data-key="language translation dictionary"><div class="cardtop"><span class="emoji">🌐</span><span class="tag">GLOBAL</span></div><h3 data-en="Languages" data-si="භාෂා">Languages</h3><p data-en="Language-learning resources and translation helpers." data-si="භාෂා ඉගෙනුම් සම්පත් සහ පරිවර්තන සහාය.">Language-learning resources and translation helpers.</p><a class="go" href="#about" data-en="Explore languages →" data-si="භාෂා බලන්න →">Explore languages →</a></article>
+<article class="card" data-key="technology computers phones"><div class="cardtop"><span class="emoji">💻</span><span class="tag">DISCOVER</span></div><h3 data-en="Technology" data-si="තාක්ෂණය">Technology</h3><p data-en="Understand digital trends, devices and new technology." data-si="ඩිජිටල් ප්‍රවණතා, උපාංග සහ නව තාක්ෂණය හඳුනාගන්න.">Understand digital trends, devices and new technology.</p><a class="go" href="#about" data-en="Discover tech →" data-si="තාක්ෂණය බලන්න →">Discover tech →</a></article>
+<article class="card" data-key="creative design image ideas"><div class="cardtop"><span class="emoji">🎨</span><span class="tag">CREATE</span></div><h3 data-en="Creative Studio" data-si="නිර්මාණ මැදිරිය">Creative Studio</h3><p data-en="Find inspiration for designs, projects and creative work." data-si="නිර්මාණ, ව්‍යාපෘති සහ නිර්මාණශීලී වැඩ සඳහා අදහස් සොයාගන්න.">Find inspiration for designs, projects and creative work.</p><a class="go" href="#about" data-en="Get inspired →" data-si="අදහස් සොයන්න →">Get inspired →</a></article>
+</div><p class="notice" id="empty" hidden>No matching services found. Try another search.</p>
+</div></section>
+
+<section id="free-tools"><div class="wrap">
+<div class="sectionhead"><div><h2 data-en="Free tools you can use" data-si="ඔබට භාවිත කළ හැකි නොමිලේ මෙවලම්">Free tools you can use</h2><p data-en="Try these handy tools right here on UNIVERZO." data-si="මෙම ප්‍රයෝජනවත් මෙවලම් UNIVERZO තුළම අත්හදා බලන්න.">Try these handy tools right here on UNIVERZO.</p></div></div>
+<div class="toolbox">
+<div class="toolpanel"><h3>🧮 <span data-en="Calculator" data-si="ගණක යන්ත්‍රය">Calculator</span></h3>
+<div class="toolrow"><input id="calcinput" placeholder="Example: (12 + 8) * 3" aria-label="Calculation"></div>
+<div class="toolrow"><button onclick="calculate()">Calculate</button><button class="secondary" onclick="document.getElementById('calcinput').value='';document.getElementById('calcresult').textContent='';">Clear</button></div><div class="toolresult" id="calcresult" aria-live="polite">Result will appear here.</div></div>
+
+<div class="toolpanel"><h3>🎂 <span data-en="Age Calculator" data-si="වයස ගණනය">Age Calculator</span></h3>
+<div class="toolrow"><input id="birthdate" type="date" aria-label="Date of birth"><button onclick="ageCalc()">Calculate age</button></div><div class="toolresult" id="ageresult" aria-live="polite">Choose your date of birth.</div></div>
+
+<div class="toolpanel"><h3>📏 <span data-en="Unit Converter" data-si="ඒකක පරිවර්තකය">Unit Converter</span></h3>
+<div class="toolrow"><input id="unitvalue" type="number" value="1" aria-label="Value"><select id="unitfrom"><option value="m">Meters</option><option value="km">Kilometers</option><option value="cm">Centimeters</option><option value="mi">Miles</option><option value="kg">Kilograms</option><option value="g">Grams</option><option value="lb">Pounds</option></select></div>
+<div class="toolrow"><span style="align-self:center">to</span><select id="unitto"><option value="km">Kilometers</option><option value="m">Meters</option><option value="cm">Centimeters</option><option value="mi">Miles</option><option value="g">Grams</option><option value="kg">Kilograms</option><option value="lb">Pounds</option></select><button onclick="convertUnit()">Convert</button></div><div class="toolresult" id="unitresult" aria-live="polite">Converted value will appear here.</div></div>
+
+<div class="toolpanel"><h3>🌍 <span data-en="World Clock" data-si="ලෝක වේලාව">World Clock</span></h3>
+<div class="toolrow"><select id="timezone"><option value="UTC">UTC</option><option value="Asia/Colombo">Sri Lanka</option><option value="Asia/Tokyo">Japan</option><option value="Europe/London">United Kingdom</option><option value="America/New_York">New York</option><option value="Australia/Sydney">Sydney</option><option value="Asia/Dubai">Dubai</option></select><button onclick="showClock()">Show time</button></div><div class="toolresult" id="clockresult" aria-live="polite">Select a location to see its current time.</div></div>
+
+<div class="toolpanel"><h3>🎨 <span data-en="Color Picker" data-si="වර්ණ තේරීම">Color Picker</span></h3>
+<div class="toolrow"><input id="colorinput" type="color" value="#4169f5" aria-label="Choose a color"><button onclick="copyColor()">Copy HEX</button></div><div class="colorpreview" id="colorpreview"></div><div class="toolresult" id="colorresult">#4169F5</div></div>
+
+<div class="toolpanel"><h3>🔳 <span data-en="QR Code Generator" data-si="QR කේත නිර්මාණකය">QR Code Generator</span></h3>
+<div class="toolrow"><input id="qrtext" placeholder="Enter text or a website address" aria-label="Text for QR code"><button onclick="makeQR()">Generate QR</button></div><div id="qroutput" aria-live="polite"></div><p style="color:var(--muted);font-size:.8rem">QR generation uses a browser library loaded from a CDN; an internet connection is required.</p></div>
+
+<div class="toolpanel"><h3>🧠 <span data-en="Quick Quiz" data-si="කෙටි ප්‍රශ්නාවලිය">Quick Quiz</span></h3>
+<p id="quizquestion">Which planet is known as the Red Planet?</p><div class="toolrow"><button class="secondary" onclick="quizAnswer('Venus')">Venus</button><button class="secondary" onclick="quizAnswer('Mars')">Mars</button><button class="secondary" onclick="quizAnswer('Jupiter')">Jupiter</button></div><div class="toolresult" id="quizresult">Choose an answer.</div></div>
+</div>
+</div></section>
+
+<section id="about"><div class="wrap"><div class="banner"><div><h2 data-en="A little help can go a long way." data-si="කුඩා සහායක් වුවත් විශාල වෙනසක් කළ හැකියි.">A little help can go a long way.</h2><p data-en="UNIVERZO is being built as a welcoming place to learn, create and find useful resources." data-si="ඉගෙනීමට, නිර්මාණය කිරීමට සහ ප්‍රයෝජනවත් සම්පත් සොයාගැනීමට හැකි විවෘත ස්ථානයක් ලෙස UNIVERZO නිර්මාණය වෙමින් පවතී.">UNIVERZO is being built as a welcoming place to learn, create and find useful resources.</p></div></div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© 2026 UNIVERZO. <span data-en="One World. Endless Possibilities." data-si="එකම ලෝකයක්. අසීමිත අවස්ථා.">One World. Endless Possibilities.</span></span><span data-en="A concept website preview" data-si="වෙබ් අඩවි ආදර්ශ පෙරදසුනක්">A concept website preview</span></div></footer>
+<div class="modalback" id="modal"><div class="modal"><button class="iconbtn modalclose" id="close">✕</button><h2 data-en="Accounts coming soon" data-si="ගිණුම් පහසුකම ඉදිරියේදී">Accounts coming soon</h2><p data-en="This preview does not have real sign-in or registration yet. Account features can be connected securely when the site is developed for publishing." data-si="මෙම පෙරදසුනේ සැබෑ පිවිසුම් හෝ ලියාපදිංචි පහසුකම් තවම නැහැ. වෙබ් අඩවිය ප්‍රකාශයට පත් කරන විට ගිණුම් පහසුකම් ආරක්ෂිතව සම්බන්ධ කළ හැකියි.">This preview does not have real sign-in or registration yet. Account features can be connected securely when the site is developed for publishing.</p><button class="primary" id="ok" data-en="Got it" data-si="හරි">Got it</button></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+let sinhala=false;
+const langBtn=document.getElementById('lang');
+function setLang(si){sinhala=si;document.documentElement.lang=si?'si':'en';document.querySelectorAll('[data-en]').forEach(el=>el.textContent=si?el.dataset.si:el.dataset.en);langBtn.textContent=si?'English':'සිංහල';document.getElementById('search').placeholder=si?'මෙවලම් සහ සේවා සොයන්න...':'Search tools and services...';document.getElementById('empty').textContent=si?'ගැළපෙන සේවා හමු නොවීය. වෙනත් වචනයක් උත්සාහ කරන්න.':'No matching services found. Try another search.'}
+langBtn.addEventListener('click',()=>setLang(!sinhala));
+document.getElementById('theme').addEventListener('click',()=>document.body.classList.toggle('dark'));
+function searchCards(){const q=document.getElementById('search').value.trim().toLowerCase();let shown=0;document.querySelectorAll('.card').forEach(c=>{const ok=!q||(c.innerText+' '+c.dataset.key).toLowerCase().includes(q);c.style.display=ok?'':'none';if(ok)shown++});document.getElementById('empty').hidden=shown!==0}
+document.getElementById('searchbtn').addEventListener('click',searchCards);document.getElementById('search').addEventListener('input',searchCards);
+
+function calculate(){
+ const s=document.getElementById('calcinput').value.trim();
+ const out=document.getElementById('calcresult');
+ if(!s){out.textContent='Enter a calculation first.';return;}
+ if(!/^[0-9+\-*/().%\s]+$/.test(s)){out.textContent='Only numbers and basic arithmetic symbols are allowed.';return;}
+ try{const n=Function('"use strict";return ('+s+')')();out.textContent=Number.isFinite(n)?'Result: '+n:'Please check your calculation.';}catch(e){out.textContent='Invalid calculation.';}
+}
+function ageCalc(){
+ const v=document.getElementById('birthdate').value,out=document.getElementById('ageresult');
+ if(!v){out.textContent='Please choose a date.';return;}
+ const b=new Date(v+'T00:00:00'),now=new Date();
+ if(b>now){out.textContent='Date of birth cannot be in the future.';return;}
+ let y=now.getFullYear()-b.getFullYear(),m=now.getMonth()-b.getMonth(),d=now.getDate()-b.getDate();
+ if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}
+ if(m<0){y--;m+=12;}
+ out.textContent='Age: '+y+' years, '+m+' months, '+d+' days.';
+}
+const unitFactors={m:1,km:1000,cm:.01,mi:1609.344,kg:1,g:.001,lb:.45359237};
+function convertUnit(){
+ const val=Number(document.getElementById('unitvalue').value),a=document.getElementById('unitfrom').value,b=document.getElementById('unitto').value,out=document.getElementById('unitresult');
+ if(!Number.isFinite(val)){out.textContent='Enter a valid number.';return;}
+ const mass=['kg','g','lb'].includes(a),massB=['kg','g','lb'].includes(b);
+ if(mass!==massB){out.textContent='Choose units from the same category (length or mass).';return;}
+ out.textContent=val+' '+a+' = '+(val*unitFactors[a]/unitFactors[b]).toLocaleString(undefined,{maximumFractionDigits:8})+' '+b;
+}
+function showClock(){
+ const zone=document.getElementById('timezone').value;
+ try{document.getElementById('clockresult').textContent=new Intl.DateTimeFormat(undefined,{timeZone:zone,dateStyle:'full',timeStyle:'medium'}).format(new Date())+' ('+zone+')';}catch(e){document.getElementById('clockresult').textContent='Time unavailable.';}
+}
+function updateColor(){const c=document.getElementById('colorinput').value;document.getElementById('colorpreview').style.background=c;document.getElementById('colorresult').textContent=c.toUpperCase();}
+document.getElementById('colorinput').addEventListener('input',updateColor);updateColor();
+function copyColor(){const c=document.getElementById('colorinput').value;navigator.clipboard?.writeText(c).then(()=>document.getElementById('colorresult').textContent=c.toUpperCase()+' — copied').catch(()=>document.getElementById('colorresult').textContent=c.toUpperCase());}
+function makeQR(){
+ const val=document.getElementById('qrtext').value.trim(),out=document.getElementById('qroutput');out.innerHTML='';
+ if(!val){out.textContent='Enter text or a website address first.';return;}
+ if(typeof QRCode==='undefined'){out.textContent='QR library could not load. Check your internet connection.';return;}
+ new QRCode(out,{text:val,width:160,height:160,colorDark:'#17213b',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+}
+function quizAnswer(answer){document.getElementById('quizresult').textContent=answer==='Mars'?'Correct! Mars is known as the Red Planet.':'Not quite. Try again!';}
+
+const modal=document.getElementById('modal');document.getElementById('login').onclick=()=>modal.classList.add('show');['close','ok'].forEach(id=>document.getElementById(id).onclick=()=>modal.classList.remove('show'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+</script>
+</body></html>
